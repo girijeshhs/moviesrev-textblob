@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Review Sentiment Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Movie Review Sentiment Analyzer</h1>
+            <p>Enter your movie review below and discover whether it's positive or negative!</p>
+        </header>
+        
+        <main>
+            <form action="/predict" method="POST" class="review-form">
+                <div class="form-group">
+                    <label for="review">Your Movie Review:</label>
+                    <textarea 
+                        name="review" 
+                        id="review" 
+                        placeholder="Write your movie review here... (e.g., 'This movie was absolutely amazing! The acting was superb and the plot kept me engaged throughout.')"
+                        required
+                        rows="6"
+                    ></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    Analyze Sentiment
+                </button>
+            </form>
+        </main>
+        
+        <footer>
+            <p>Powered by TextBlob sentiment analysis</p>
+        </footer>
+    </div>
+</body>
+</html>

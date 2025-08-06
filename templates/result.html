@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Sentiment Analysis Result</h1>
+        </header>
+        
+        <main>
+            <div class="result-container">
+                <div class="review-display">
+                    <h3>Your Review:</h3>
+                    <blockquote>{{ review }}</blockquote>
+                </div>
+                
+                <div class="sentiment-result {{ sentiment_class }}">
+                    <div class="sentiment-icon">
+                        {% if sentiment == 'Positive' %}
+                            😊
+                        {% elif sentiment == 'Negative' %}
+                            😞
+                        {% else %}
+                            😐
+                        {% endif %}
+                    </div>
+                    <h2>Sentiment: {{ sentiment }}</h2>
+                    <div class="confidence-score">
+                        <p>Confidence: {{ confidence }}%</p>
+                        <p>Polarity Score: {{ polarity }}</p>
+                    </div>
+                    
+                    <div class="explanation">
+                        {% if sentiment == 'Positive' %}
+                            <p>Great! Your review expresses positive sentiment about the movie. 🎉</p>
+                        {% elif sentiment == 'Negative' %}
+                            <p>Your review expresses negative sentiment about the movie. 😔</p>
+                        {% else %}
+                            <p>Your review expresses neutral sentiment about the movie. 🤔</p>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <a href="/" class="btn">Analyze Another Review</a>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Powered by TextBlob sentiment analysis</p>
+        </footer>
+    </div>
+</body>
+</html>
